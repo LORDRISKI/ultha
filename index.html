@@ -3,97 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Special Birthday Wish</title>
+    <title>Special Birthday Wish for You</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --accent: #ff477e;
-            --glass: rgba(255, 255, 255, 0.25);
-            --border: rgba(255, 255, 255, 0.4);
+            --glass: rgba(255, 255, 255, 0.15);
+            --border: rgba(255, 255, 255, 0.3);
         }
 
         body {
             margin: 0; padding: 0; min-height: 100vh;
             display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(-45deg, #ee9ca7, #ffdde1, #2193b0, #6dd5ed);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
+            background: #0a0a0a; /* Dark base */
+            background: radial-gradient(circle at center, #2d0b16 0%, #050505 100%);
             font-family: 'Poppins', sans-serif;
-            overflow: hidden; perspective: 1000px;
+            overflow: hidden;
         }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+        /* Particle Background */
+        #particles { position: fixed; width: 100%; height: 100%; z-index: 0; }
 
         /* Typewriter Styling */
-        .header-text { position: absolute; top: 8%; width: 90%; text-align: center; z-index: 20; }
+        .header-text { position: absolute; top: 10%; width: 100%; text-align: center; z-index: 20; }
         #typewriter {
             font-family: 'Dancing Script', cursive;
-            font-size: clamp(1.8rem, 5vw, 3.5rem);
-            color: #fff; text-shadow: 2px 2px 15px rgba(0,0,0,0.3);
-            height: 1.5em;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: #ffdde1; text-shadow: 0 0 20px rgba(255, 71, 126, 0.5);
         }
 
-        /* Gift Box */
-        .gift-container { cursor: pointer; z-index: 15; text-align: center; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .gift-container:hover { transform: scale(1.1) rotate(5deg); }
+        /* Gift Box Premium */
+        .gift-container { 
+            cursor: pointer; z-index: 15; text-align: center; 
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
         .gift-box {
-            width: 140px; height: 140px; background: var(--accent);
-            position: relative; border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2); margin: 0 auto;
+            width: 160px; height: 160px; background: #ff477e;
+            position: relative; border-radius: 15px;
+            box-shadow: 0 0 50px rgba(255, 71, 126, 0.4); margin: 0 auto;
+            animation: bounce 2s infinite;
         }
-        .gift-box::before { content: ''; position: absolute; width: 100%; height: 25px; background: #ffd700; top: 50%; transform: translateY(-50%); }
-        .gift-box::after { content: ''; position: absolute; width: 25px; height: 100%; background: #ffd700; left: 50%; transform: translateX(-50%); }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        
+        .gift-box::before { content: ''; position: absolute; width: 100%; height: 30px; background: #ffd700; top: 50%; transform: translateY(-50%); border-radius: 5px;}
+        .gift-box::after { content: ''; position: absolute; width: 30px; height: 100%; background: #ffd700; left: 50%; transform: translateX(-50%); border-radius: 5px;}
 
-        /* Photo Slider dalam Card */
+        /* Main Card */
         #main-card {
-            display: none; width: 90%; max-width: 400px;
-            background: var(--glass); backdrop-filter: blur(20px);
-            border: 1px solid var(--border); border-radius: 30px;
-            padding: 25px; box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-            z-index: 100; text-align: center;
-            animation: cardPop 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none; width: 85%; max-width: 450px;
+            background: var(--glass); backdrop-filter: blur(25px);
+            border: 1px solid var(--border); border-radius: 35px;
+            padding: 30px; box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            z-index: 100; text-align: center; color: white;
+            animation: cardPop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         @keyframes cardPop {
-            0% { transform: scale(0.5) translateY(100px); opacity: 0; }
-            100% { transform: scale(1) translateY(0); opacity: 1; }
+            0% { transform: scale(0.8) rotateX(45deg); opacity: 0; }
+            100% { transform: scale(1) rotateX(0); opacity: 1; }
         }
 
         .photo-frame {
-            width: 100%; height: 250px; border-radius: 20px;
-            overflow: hidden; margin-bottom: 20px;
-            border: 5px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            position: relative;
+            width: 100%; height: 280px; border-radius: 25px;
+            overflow: hidden; margin-bottom: 25px;
+            border: 3px solid rgba(255,255,255,0.5); position: relative;
         }
-
         .photo-frame img {
             width: 100%; height: 100%; object-fit: cover;
             position: absolute; left: 0; top: 0;
-            opacity: 0; transition: opacity 1s ease-in-out;
+            opacity: 0; transition: 1.5s; transform: scale(1.1);
         }
+        .photo-frame img.active { opacity: 1; transform: scale(1); }
 
-        .photo-frame img.active { opacity: 1; }
+        .card-content h2 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #ff85a2; margin: 0; }
+        #speech-text { min-height: 80px; font-size: 0.95rem; line-height: 1.8; margin: 20px 0; font-weight: 300; }
 
-        .card-content h2 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #ff477e; margin: 10px 0; }
-        .card-content p { font-size: 0.9rem; color: #444; line-height: 1.6; }
-
-        /* Floating Balloons */
-        .balloon { position: absolute; bottom: -150px; border-radius: 50%; opacity: 0.6; animation: floatUp 8s linear infinite; z-index: 1; }
-        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-120vh) rotate(360deg); } }
-
-        .btn-reload {
-            margin-top: 20px; padding: 10px 30px; background: var(--accent);
-            color: white; border: none; border-radius: 50px;
-            cursor: pointer; font-weight: 600; transition: 0.3s;
+        .next-btn {
+            background: linear-gradient(45deg, #ff477e, #ff85a2);
+            color: white; border: none; padding: 12px 35px;
+            border-radius: 50px; cursor: pointer; font-weight: 600;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(255, 71, 126, 0.3);
         }
-        .btn-reload:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4); }
+        .next-btn:hover { transform: translateY(-3px) scale(1.05); }
+
+        /* Floating Hearts */
+        .heart { position: fixed; font-size: 20px; pointer-events: none; z-index: 999; animation: heartFloat 3s ease-out forwards; }
+        @keyframes heartFloat { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-150px) scale(0); opacity: 0; } }
+
     </style>
 </head>
-<body>
+<body onclick="spawnHeart(event)">
+
+    <div id="particles"></div>
 
     <div class="header-text">
         <h1 id="typewriter"></h1>
@@ -101,53 +102,77 @@
 
     <div class="gift-container" id="gift" onclick="showWish()">
         <div class="gift-box"></div>
-        <p style="color: white; font-weight: 600; margin-top: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3);">Klik kado ini!</p>
+        <p style="color: white; font-weight: 400; margin-top: 30px; letter-spacing: 2px;">UNTUK KAMU YANG PALING SPESIAL</p>
     </div>
 
     <div id="main-card">
         <div class="photo-frame">
-            <div class="photo-frame">
-                <img src="./WhatsApp Image 2026-04-21 at 07.52.40.jpeg" class="active" alt="Foto 1">
-                <img src="./WhatsApp Image 2026-04-21 at 07.52.40 (1).jpeg" alt="Foto 2">
-                <img src="./WhatsApp Image 2026-04-21 at 07.52.41 (1).jpeg" alt="Foto 3">
-                <img src="./WhatsApp Image 2026-04-21 at 07.52.42.jpeg" alt="Foto 4">
-                <img src="./WhatsApp Image 2026-04-21 at 07.52.40.jpeg" alt="Foto 5">
-                <img src="./WhatsApp Image 2026-04-21 at 07.52.42.jpeg" alt="Foto 6">
-</div>
+            <img src="./WhatsApp Image 2026-04-21 at 07.52.42.jpeg" class="active">
+            <img src="./WhatsApp Image 2026-04-21 at 07.52.40 (1).jpeg">
+            <img src="./WhatsApp Image 2026-04-21 at 07.52.40.jpeg">
+            <img src="./WhatsApp Image 2026-04-21 at 07.52.41 (1).jpeg">
+            <img src="./WhatsApp Image 2026-04-21 at 09.04.50 (1).jpeg">
+            <img src="./WhatsApp Image 2026-04-21 at 09.04.50.jpeg">
         </div>
 
         <div class="card-content">
-            <h2>Happy Birthday! 🎉</h2>
-            <p>Selamat ulang tahun! Semoga di usia baru ini, segala impianmu tercapai, kuliah lancar, dan selalu dikelilingi kebahagiaan. You are amazing!</p>
-            <p>I LOVE YOU SAYANGGG</p>
-            
-            <button class="btn-reload" onclick="location.reload()">Back ❤️</button>
+            <h2 id="card-title">Happy Birthday!</h2>
+            <p id="speech-text">Klik tombol di bawah untuk melihat pesan dariku...</p>
+            <button class="next-btn" onclick="nextSpeech()" id="btn-next">Baca Pesan ❤️</button>
         </div>
     </div>
 
     <script>
-        // Efek Mengetik
-        const messages = ["Halo Cantik...", "Ada sesuatu untukmu...", "Klik kadonya ya!"];
+        // 1. Efek Mengetik Awal
+        const introMessages = ["Halo Cantik...", "Hari ini hari spesialmu...", "Buka kadonya ya!"];
         let mIdx = 0, cIdx = 0;
         function type() {
-            if (cIdx < messages[mIdx].length) {
-                document.getElementById("typewriter").textContent += messages[mIdx].charAt(cIdx++);
+            if (cIdx < introMessages[mIdx].length) {
+                document.getElementById("typewriter").textContent += introMessages[mIdx].charAt(cIdx++);
                 setTimeout(type, 100);
-            } else {
-                setTimeout(erase, 2000);
-            }
+            } else { setTimeout(erase, 2000); }
         }
         function erase() {
             if (cIdx > 0) {
-                document.getElementById("typewriter").textContent = messages[mIdx].substring(0, --cIdx);
+                document.getElementById("typewriter").textContent = introMessages[mIdx].substring(0, --cIdx);
                 setTimeout(erase, 50);
             } else {
-                mIdx = (mIdx + 1) % messages.length;
+                mIdx = (mIdx + 1) % introMessages.length;
                 setTimeout(type, 500);
             }
         }
 
-        // Jalankan Slider Foto
+        // 2. Konten Ucapan Banyak
+        const speeches = [
+            "Selamat ulang tahun ya sayang! Di hari ini, aku cuma mau bilang betapa bersyukurnya aku punya kamu. ✨",
+            "Semoga di usia baru ini, kuliah kamu makin lancar, semua tugas terasa mudah, dan gelar sarjananya makin dekat! 🎓",
+            "Jangan pernah lelah jadi orang baik. Kamu itu luar biasa, dan dunia (terutama duniaku) lebih indah karena ada kamu. ❤️",
+            "Apapun impian yang lagi kamu kejar, aku bakal selalu ada di belakang buat semangatin kamu. You got this!",
+            "Terima kasih sudah lahir ke dunia dan jadi bagian dari hidupku. I LOVE YOU SO MUCH! 🌹",
+            "Yuk rayakan hari ini dengan senyum paling manis kamu! (Klik 'Back' untuk mengulang)"
+        ];
+        let currentSpeech = 0;
+
+        function nextSpeech() {
+            const textEl = document.getElementById("speech-text");
+            const btn = document.getElementById("btn-next");
+            
+            if (currentSpeech < speeches.length) {
+                textEl.style.opacity = 0;
+                setTimeout(() => {
+                    textEl.textContent = speeches[currentSpeech];
+                    textEl.style.opacity = 1;
+                    currentSpeech++;
+                    if(currentSpeech === speeches.length) {
+                        btn.textContent = "Ulang dari Awal 🔄";
+                    }
+                }, 300);
+            } else {
+                location.reload();
+            }
+        }
+
+        // 3. Slider Foto Otomatis
         function startSlider() {
             const images = document.querySelectorAll('.photo-frame img');
             let current = 0;
@@ -155,28 +180,50 @@
                 images[current].classList.remove('active');
                 current = (current + 1) % images.length;
                 images[current].classList.add('active');
-            }, 3000);
+            }, 4000);
         }
 
+        // 4. Munculkan Card
         function showWish() {
             document.getElementById("gift").style.display = "none";
             document.querySelector(".header-text").style.display = "none";
             document.getElementById("main-card").style.display = "block";
             startSlider();
-            for(let i=0; i<20; i++) setTimeout(createBalloon, i * 150);
         }
 
-        function createBalloon() {
-            const colors = ['#ff477e', '#ff85a2', '#ffd700', '#00d2ff', '#ba68c8'];
-            const b = document.createElement('div');
-            b.className = 'balloon';
-            const size = Math.random() * 50 + 30;
-            b.style.cssText = `width:${size}px; height:${size*1.3}px; left:${Math.random()*100}vw; background:${colors[Math.floor(Math.random()*colors.length)]}; animation-duration:${Math.random()*3+5}s`;
-            document.body.appendChild(b);
-            setTimeout(() => b.remove(), 8000);
+        // 5. Efek Hati saat Klik
+        function spawnHeart(e) {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤️';
+            h.style.left = e.clientX + 'px';
+            h.style.top = e.clientY + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 3000);
         }
 
-        window.onload = () => { type(); setInterval(createBalloon, 800); };
+        // 6. Partikel Halus
+        function createParticle() {
+            const p = document.createElement('div');
+            p.style.position = 'fixed';
+            p.style.width = '2px';
+            p.style.height = '2px';
+            p.style.background = 'white';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '100vh';
+            p.style.opacity = Math.random();
+            document.getElementById('particles').appendChild(p);
+            
+            const anim = p.animate([
+                { transform: 'translateY(0)', opacity: 1 },
+                { transform: `translateY(-100vh) translateX(${Math.random() * 50}px)`, opacity: 0 }
+            ], { duration: Math.random() * 3000 + 5000, iterations: Infinity });
+        }
+
+        window.onload = () => { 
+            type(); 
+            for(let i=0; i<50; i++) createParticle();
+        };
     </script>
 </body>
 </html>
